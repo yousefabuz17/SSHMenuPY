@@ -1,0 +1,9 @@
+digraph {
+	rankdir=LR size="8,5"
+	"gateway-a"
+	"gateway-b" -> "target-b"
+	"gateway-b"
+	"gateway-a" -> "target-a"
+	"gateway-c"
+	"gateway-c" -> "target-c"
+}

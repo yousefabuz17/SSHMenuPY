@@ -1,0 +1,8 @@
+digraph {
+	rankdir=LR size="8,5"
+	gateway
+	gateway -> "target-beta"
+	gateway -> "target-gamma"
+	gateway -> "target-delta"
+	gateway -> "target-alpha"
+}

@@ -1,0 +1,14 @@
+Include src/sshm_py/tests/test_ssh_files/proxyjump_files/advanced_chain/test_advance_chain_*
+
+
+
+Host ny-entry
+    HostName ny-gateway.company.com
+    User gateway
+    Port 22
+    IdentityFile ~/.ssh/id_ny_entry
+
+Host la-entry
+    HostName la-gateway.company.com
+    User gateway
+    IdentityFile ~/.ssh/id_la_entry

@@ -1,0 +1,9 @@
+Host prod-*.*.corp
+    User root
+    HostName %h.internal
+    Port 22
+    IdentityFile ~/.ssh/prod_key
+    ControlMaster auto
+    ControlPath ~/.ssh/cm/%r@%h:%p
+    ControlPersist 15m
+    PasswordAuthentication yes

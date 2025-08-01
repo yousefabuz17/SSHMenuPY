@@ -1,0 +1,7 @@
+Include src/sshm_py/tests/test_ssh_files/proxyjump_files/multi_chain/test_multi_chain_*
+
+Host gateway-a
+    HostName gw-a.example.com
+    User admin
+    Port 22
+    IdentityFile ~/.ssh/id_gw_a

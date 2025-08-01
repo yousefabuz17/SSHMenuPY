@@ -1,0 +1,5 @@
+Host target-b
+    HostName 10.0.2.100
+    User qa
+    IdentityFile ~/.ssh/id_target_b
+    ProxyJump gateway-b

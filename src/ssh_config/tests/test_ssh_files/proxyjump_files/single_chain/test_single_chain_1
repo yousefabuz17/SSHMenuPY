@@ -1,0 +1,8 @@
+Include src/sshm_py/tests/test_ssh_files/proxyjump_files/single_chain/test_single_chain_*
+
+# Entry point: connect to final target via bastion-a
+Host target-final
+    HostName target.internal
+    User yousef
+    IdentityFile ~/.ssh/id_target
+    ProxyJump bastion-a

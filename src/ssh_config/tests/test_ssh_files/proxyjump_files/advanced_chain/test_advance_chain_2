@@ -1,0 +1,23 @@
+Host dev-hub
+    HostName 10.10.1.1
+    User devops
+    IdentityFile ~/.ssh/id_dev_hub
+    ProxyJump ny-entry
+
+Host prod-hub
+    HostName 10.20.1.1
+    User prodadmin
+    IdentityFile ~/.ssh/id_prod_hub
+    ProxyJump la-entry
+
+Host qa-hub
+    HostName 10.30.1.1
+    User qa
+    IdentityFile ~/.ssh/id_qa_hub
+    ProxyJump ny-entry
+
+Host internal-router
+    HostName 172.16.100.1
+    User internal
+    IdentityFile ~/.ssh/id_internal
+    ProxyJump ny-entry

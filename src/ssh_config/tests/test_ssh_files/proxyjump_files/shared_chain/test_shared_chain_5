@@ -1,0 +1,5 @@
+Host target-delta
+    HostName delta.internal
+    User deploy
+    IdentityFile ~/.ssh/id_delta
+    ProxyJump gateway

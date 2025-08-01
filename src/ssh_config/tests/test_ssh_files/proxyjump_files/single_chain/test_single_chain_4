@@ -1,0 +1,6 @@
+# Deeper internal bastion host routing to public gateway
+Host bastion-c
+    HostName bastion-c.company.net
+    User deploy
+    IdentityFile ~/.ssh/id_bastion_c
+    ProxyJump gateway

@@ -1,0 +1,14 @@
+# Raspberry Pi on Local Network
+Host rpi
+    HostName 192.168.1.100
+    User pi
+    Port 22
+    IdentityFile ~/.ssh/id_rsa_rpi
+
+# Dev Server
+Host dev-server
+    HostName dev.internal.company.net
+    User devops
+    Port 2222
+    IdentityFile ~/.ssh/id_ed25519_dev
+    ProxyJump bastion.company.net

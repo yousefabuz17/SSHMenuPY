@@ -1,0 +1,9 @@
+Include src/sshm_py/tests/test_ssh_files/analyzer_files/test_analyzer_*
+
+
+Host *
+    User defaultuser
+    Port 22
+    IdentityFile ~/.ssh/id_rsa_default
+    # Default fallback for any unmatched hosts
+    # Ensures a consistent user context across all connections

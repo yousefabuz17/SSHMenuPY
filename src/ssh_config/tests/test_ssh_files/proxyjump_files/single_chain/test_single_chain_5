@@ -1,0 +1,5 @@
+# Publicly accessible SSH gateway
+Host gateway
+    HostName gateway.public.net
+    User deploy
+    IdentityFile ~/.ssh/id_gateway

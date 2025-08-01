@@ -1,0 +1,17 @@
+Host dev-cache
+    HostName 192.168.10.30
+    User devuser
+    IdentityFile ~/.ssh/id_dev_cache
+    ProxyJump dev-hub,internal-router
+
+Host prod-cache
+    HostName 192.168.20.40
+    User cacheuser
+    IdentityFile ~/.ssh/id_prod_cache
+    ProxyJump prod-hub,internal-router
+
+Host qa-db
+    HostName 192.168.30.50
+    User dbqa
+    IdentityFile ~/.ssh/id_qa_db
+    ProxyJump qa-hub,internal-router

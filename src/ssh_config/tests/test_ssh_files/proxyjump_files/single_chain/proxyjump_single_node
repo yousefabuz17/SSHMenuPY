@@ -1,0 +1,8 @@
+digraph {
+	rankdir=LR size="8,5"
+	"bastion-a" -> "target-final"
+	"bastion-b" -> "bastion-a"
+	gateway
+	gateway -> "bastion-c"
+	"bastion-c" -> "bastion-b"
+}

@@ -1,0 +1,20 @@
+Include src/sshm_py/tests/test_ssh_files/recursive_files/test_recursive_depth_3
+
+
+Host *
+    ForwardAgent no
+    ForwardX11 no
+    Compression yes
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+    TCPKeepAlive yes
+    StrictHostKeyChecking ask
+    UserKnownHostsFile ~/.ssh/known_hosts
+
+# Personal Server
+Host personal-server
+    HostName personal.example.com
+    User Python
+    Port 22
+    IdentityFile ~/.ssh/id_rsa_personal
+    LogLevel INFO

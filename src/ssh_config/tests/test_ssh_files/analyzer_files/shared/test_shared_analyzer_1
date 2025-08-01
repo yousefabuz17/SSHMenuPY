@@ -1,0 +1,11 @@
+Host dev-*
+    User devuser
+    HostName %h.dev.internal
+    Port 2222
+    IdentityFile ~/.ssh/dev_id_rsa
+
+Host test-*
+    User testuser
+    HostName %h.test.internal
+    Port 2200
+    IdentityFile ~/.ssh/test_key

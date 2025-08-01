@@ -1,0 +1,5 @@
+Host target-gamma
+    HostName gamma.internal
+    User deploy
+    IdentityFile ~/.ssh/id_gamma
+    ProxyJump gateway

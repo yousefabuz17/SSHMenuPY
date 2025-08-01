@@ -1,0 +1,21 @@
+# Match by user
+Match User git
+    IdentityFile ~/.ssh/id_git
+    ForwardAgent yes
+
+# Match by host pattern
+Match Host *.internal
+    User devops
+    Port 2222
+    IdentityFile ~/.ssh/id_internal
+
+# Match by address range
+Match Address 192.168.0.*,10.0.*.*
+    ServerAliveInterval 15
+    Compression no
+    User admin
+
+# Match by exec condition
+Match exec "uname -n | grep -q vpn-client"
+    ProxyJump vpn-jump
+    IdentityFile ~/.ssh/id_vpn

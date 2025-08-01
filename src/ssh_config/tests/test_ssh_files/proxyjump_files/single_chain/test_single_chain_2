@@ -1,0 +1,6 @@
+# First-level bastion host routing to bastion-b
+Host bastion-a
+    HostName bastion-a.company.net
+    User deploy
+    IdentityFile ~/.ssh/id_bastion_a
+    ProxyJump bastion-b

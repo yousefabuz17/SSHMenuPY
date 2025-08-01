@@ -1,0 +1,7 @@
+Include src/sshm_py/tests/test_ssh_files/proxyjump_files/shared_chain/test_shared_chain_*
+
+# Shared SSH gateway for all internal hosts
+Host gateway
+    HostName gateway.shared.net
+    User deploy
+    IdentityFile ~/.ssh/id_gateway

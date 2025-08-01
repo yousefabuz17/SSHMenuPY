@@ -1,0 +1,23 @@
+Host dev-api
+    HostName 192.168.10.10
+    User devuser
+    IdentityFile ~/.ssh/id_dev_api
+    ProxyJump dev-hub
+
+Host prod-db
+    HostName 192.168.20.20
+    User dbadmin
+    IdentityFile ~/.ssh/id_prod_db
+    ProxyJump prod-hub
+
+Host qa-web
+    HostName 192.168.30.30
+    User qauser
+    IdentityFile ~/.ssh/id_qa_web
+    ProxyJump qa-hub
+
+Host internal-vault
+    HostName 172.17.0.5
+    User secops
+    IdentityFile ~/.ssh/id_vault
+    ProxyJump internal-router

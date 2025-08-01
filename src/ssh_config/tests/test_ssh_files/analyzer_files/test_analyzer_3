@@ -1,0 +1,118 @@
+# ──────────────────────────────────────────────────────────────
+# ┌─────[ INCLUDE DIRECTIVES ]──────────────────────────────────
+IncludeOptional ~/.ssh/optional/private/private_*.conf
+IncludeOptional ~/.ssh/optional/fake/path/to/devices.conf
+# ──────────────────────────────────────────────────────────────
+
+
+# Total Hostblocks: 7
+# Total Match Hostblocks: 8
+
+
+# ┌─────[ HOST BLOCKS ]─────────────────────────────────────────
+
+Host bastion-eu
+    HostName bastion.europe.example.com
+    User jumpadmin
+    Port 22
+    IdentityFile ~/.ssh/id_rsa_bastion
+    ForwardAgent yes
+    # Used as a gateway for all EU production systems
+
+Host db-eu-prod
+    HostName 10.10.1.42
+    User dbadmin
+    Port 1000
+    IdentityFile ~/.ssh/id_rsa_db
+    ProxyJump bastion-eu
+    # Connect through the bastion node to reach internal DB
+    # Recommended: Use SSH certificates instead of static keys
+
+
+# ===== Complex Host Patterns =====
+Host foo?bar*[0-9]
+    Hostname %h.internal.example.com
+    CheckHostIP no
+
+Host 192.168.?.* 10.0.[0-5].*
+    Port 24
+    Ciphers aes256-ctr
+    MACs hmac-sha2-256
+
+Host developer-web-[01-03]
+    HostName developer-web-${HOSTNUM}.local
+    User developer
+    IdentityFile ~/.ssh/id_ed25519
+    Port 2222
+    ProxyJump bastion-eu
+    # Grouped using pattern - matches dev-web-01 to dev-web-03
+    # Useful for batch updates or parallel rsync
+
+Host app-server !*.backup.server *.server.backup.com
+    HostName 10.10.1.15
+    User devops
+    Port 2222
+    ProxyJump jumpbox
+
+Host mgmt-admin
+    HostName mgmt.internal.example.com
+    User root
+    Port 22
+    IdentityFile ~/.ssh/id_root_mgmt
+    LocalForward 9000 localhost:9000
+    RemoteForward 5432 localhost:5432
+    # Local/Remote tunnels used for secure internal access
+    # ⚠️ Ensure firewall allows tunnel ports
+
+
+# CI/CD pipeline machines
+Host ci-*-runner
+    User different ciadmin
+    HostName %h.ci.external.example.com
+    Port 22
+    ForwardX11 yes
+    IdentityFile ~/.ssh/ci_pipeline
+    Compression yes
+    ForwardAgent no
+    # Matches ci-main-runner, ci-stage-runner, etc.
+
+
+# ──────────────────────────────────────────────────────────────
+# ┌─────[ MATCH BLOCKS ]────────────────────────────────────────
+
+Match Host *.dev.example.com
+    User devops
+    ForwardAgent yes
+    IdentityFile ~/.ssh/id_dev
+    # Dev hosts use alternate keys and allow agent forwarding
+
+Match Host *.internal.example.com Exec "hostname | grep -q staging"
+    User stagingadmin
+    IdentityFile ~/.ssh/id_staging
+    ProxyCommand ssh -W %h:%p bastion-eu
+    # Conditional Match:
+    # Only applies if remote host is part of "staging" infra
+
+Match "*.prod.*" user !root
+    LogLevel VERBOSE
+    PreferredAuthentications publickey,keyboard-interactive
+    IdentityAgent /usr/local/secrets/prod_agent.sock
+
+Match "*.dev.*" exec "is_mfa_required.py %u"
+    AuthenticationMethods publickey,keyboard-interactive:interactive
+    IdentityFile ~/.ssh/dev_keys/%u_rsa
+
+Match *.isolated.* exec "security_check.py %h"
+    ProxyCommand /usr/bin/corporate_proxy --secure --zone=isolated $(basename %h .isolated) %p
+
+Match *.partner.* external-network
+    ProxyCommand /usr/bin/corporate_proxy --partner=$(echo %h | cut -d. -f
+
+Match *.vault.* user * exec "date +%H" 08-17
+    AuthenticationMethods publickey,password
+    IdentityFile ~/.ssh/vault_keys/%u_%d_rsa
+
+
+Match *.public_vault.* user * exec "date +%H" !08-17
+    AuthenticationMethods publickey,keyboard-interactive
+    IdentityFile ~/.ssh/vault_keys/%u_afterhours_rsa

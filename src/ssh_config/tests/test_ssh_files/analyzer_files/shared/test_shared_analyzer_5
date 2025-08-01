@@ -1,0 +1,8 @@
+Host ci-*-runner
+    User ciadmin
+    HostName %h.ci.local
+    Port 2200
+    IdentityFile ~/.ssh/ci_key
+    ForwardAgent no
+    PasswordAuthentication no
+    # CI runner configuration

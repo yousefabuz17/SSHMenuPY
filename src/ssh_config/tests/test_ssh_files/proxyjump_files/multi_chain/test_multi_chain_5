@@ -1,0 +1,10 @@
+Host gateway-c
+    HostName gw-c.example.com
+    User admin
+    IdentityFile ~/.ssh/id_gw_c
+
+Host target-c
+    HostName 10.0.3.100
+    User ops
+    IdentityFile ~/.ssh/id_target_c
+    ProxyJump gateway-c

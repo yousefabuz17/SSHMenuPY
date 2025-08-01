@@ -1,0 +1,59 @@
+IncludeOptional /etc/ssh/fake/devops_fallback.conf
+IncludeOptional /opt/missing/include/mgmt.conf
+
+# Total Hostblocks: 4
+# Total Match Hostblocks: 2
+
+Host dev-team-*
+    User developer
+    HostName %h.company.internal
+    Port 2222
+    IdentityFile ~/.ssh/dev_id_rsa
+    ForwardAgent yes
+    Compression yes
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+    LogLevel VERBOSE
+    # Any host starting with 'dev-' (e.g., dev-api, dev-db, dev-web)
+
+
+# Production wildcard (multiple regions)
+Host prod-*.*.corp
+    User root
+    HostName %h.internal
+    Port 22
+    IdentityFile ~/.ssh/prod_key
+    ControlMaster auto
+    ControlPath ~/.ssh/controlmasters/%r@%h:%p
+    ControlPersist 10m
+    # Connects to hosts like prod-us1.corp, prod-eu2.corp, etc.
+
+# CI/CD pipeline machines
+Host ci-*-runner
+    User ciadmin
+    HostName %h.ci.internal
+    IdentityFile ~/.ssh/ci_pipeline
+    Compression yes
+    ForwardAgent no
+    # Matches ci-main-runner, ci-stage-runner, etc.
+
+# Internal jumpboxes
+Host jump-*-bastion
+    User bastion
+    HostName %h.infra.local
+    IdentityFile ~/.ssh/jump_key
+    Port 2222
+    ProxyJump gateway.internal
+    # Used for jump-lon-bastion, jump-nyc-bastion, etc.
+
+Match Host *.ci.internal
+    User builder
+    Compression yes
+    LogLevel VERBOSE
+    # Special config for all continuous integration internal hosts
+
+Match Exec "whoami | grep -q '^admin$'"
+    User root
+    PermitLocalCommand yes
+    LocalCommand echo 'Admin access granted'
+    # Applies if the local user is 'admin'

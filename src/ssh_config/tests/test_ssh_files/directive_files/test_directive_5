@@ -1,0 +1,6 @@
+# Work Git Server
+Host git-work
+    HostName git.company.com
+    User git
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519_work

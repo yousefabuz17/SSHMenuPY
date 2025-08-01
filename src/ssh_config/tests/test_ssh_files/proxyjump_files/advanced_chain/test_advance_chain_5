@@ -1,0 +1,17 @@
+Host core-router
+    HostName 10.99.99.1
+    User netadmin
+    IdentityFile ~/.ssh/id_core_router
+    ProxyJump ny-entry
+
+Host vault-db
+    HostName 10.1.1.50
+    User vaultadmin
+    IdentityFile ~/.ssh/id_vault_db
+    ProxyJump core-router,internal-router
+
+Host shared-analytics
+    HostName 10.1.2.20
+    User analyst
+    IdentityFile ~/.ssh/id_analytics
+    ProxyJump core-router,prod-hub

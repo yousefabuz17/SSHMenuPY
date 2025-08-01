@@ -1,0 +1,92 @@
+# Total Blocks: 12
+
+# Global Defaults
+Host *
+    ForwardAgent no
+    ForwardX11 no
+    Compression yes
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+    TCPKeepAlive yes
+    StrictHostKeyChecking ask
+    UserKnownHostsFile ~/.ssh/known_hosts
+
+# Personal Server
+Host personal-server
+    HostName personal.example.com
+    User Python
+    Port 22
+    IdentityFile ~/.ssh/id_rsa_personal
+    LogLevel INFO
+
+# Work Git Server
+Host git-work
+    HostName git.company.com
+    User git
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519_work
+
+# AWS EC2 Instance
+Host aws-ec2
+    HostName ec2-34-201-15-101.compute-1.amazonaws.com
+    User ec2-user
+    Port 22
+    IdentityFile ~/.ssh/aws_key.pem
+
+# Raspberry Pi on Local Network
+Host rpi
+    HostName 192.168.1.100
+    User pi
+    Port 22
+    IdentityFile ~/.ssh/id_rsa_rpi
+
+# Dev Server
+Host dev-server
+    HostName dev.internal.company.net
+    User devops
+    Port 2222
+    IdentityFile ~/.ssh/id_ed25519_dev
+    ProxyJump bastion.company.net
+
+# Bastion Host
+Host bastion
+    HostName bastion.company.net
+    User admin
+    Port 22
+    IdentityFile ~/.ssh/id_bastion
+
+# Backup Server
+Host backup
+    HostName backup.example.org
+    User backupadmin
+    Port 22
+    IdentityFile ~/.ssh/id_backup
+
+# University Server
+Host uni
+    HostName ssh.cuny.edu
+    User Python
+    Port 22
+    IdentityFile ~/.ssh/id_cuny
+    LocalForward 8080 localhost:80
+
+# VPN Jumpbox
+Host vpn-jump
+    HostName 10.8.0.1
+    User vpnuser
+    Port 2222
+    IdentityFile ~/.ssh/id_vpn
+
+# Docker Host
+Host docker-host
+    HostName dockerhost.local
+    User root
+    Port 22
+    IdentityFile ~/.ssh/id_docker
+
+# Dev Container via SSH
+Host dev-container
+    HostName 127.0.0.1
+    User root
+    Port 2223
+    IdentityFile ~/.ssh/id_container

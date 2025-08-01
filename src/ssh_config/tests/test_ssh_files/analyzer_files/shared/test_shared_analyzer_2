@@ -1,0 +1,13 @@
+Host dev-*
+    User devops
+    HostName %h.dev.backup
+    Port 2222
+    IdentityFile ~/.ssh/devops_rsa
+    PasswordAuthentication no
+    # This is a comment for dev hosts
+
+Host test-*
+    User qa
+    HostName %h.testing.local
+    Port 2200
+    IdentityFile ~/.ssh/qa_key

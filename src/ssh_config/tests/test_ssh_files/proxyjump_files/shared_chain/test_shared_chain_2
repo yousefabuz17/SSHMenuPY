@@ -1,0 +1,5 @@
+Host target-alpha
+    HostName alpha.internal
+    User deploy
+    IdentityFile ~/.ssh/id_alpha
+    ProxyJump gateway

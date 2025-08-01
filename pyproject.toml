@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sshm_py"
+version = "0.0.1"
+authors = [
+    { name = "Yousef Abuzahrieh", email = "yousefzahrieh17@gmail.com" }
+]
+description = "SSHMenuPY is a comprehensive Python library for programmatically managing, parsing, and generating SSH client configuration files."
+requires-python = ">=3.9"
+readme = "README.md"
+license = { file = "LICENSE" }
+classifiers = [
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Utilities"
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+api = [
+    "graphviz>=0.21",
+    "requests>=2.31.0",
+    "PyYAML>=6.0.1"
+]
+
+[project.urls]
+Homepage = "https://github.com/yousefabuz17/SSHMenuPY"
+Download = "https://github.com/yousefabuz17/SSHMenuPY.git"
+
+[project.scripts]
+sshm-py = "sshm_py.cli:cli_parser"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sshm_py = ["**/*.pdf", "**/*.png", "**/test_*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "sshm_py.__version__" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py38"
+exclude = [
+    "build",
+    "dist",
+    ".venv",
+    ".uv",
+    ".git",
+    "**/__pycache__"
+]
+include = ["src/sshm_py"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+fixable = ["ALL"]

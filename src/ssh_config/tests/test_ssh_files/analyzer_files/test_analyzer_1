@@ -1,0 +1,93 @@
+IncludeOptional /fake/path/enterprise.conf
+IncludeOptional /nonexistent/config/devops.conf
+
+# Total Hostblocks: 8
+# Total Match Hostblocks: 2
+
+
+Host bastion-us
+    HostName bastion1.us.internal
+    User jumpadmin
+    Port 22
+    IdentityFile ~/.ssh/keys/bastion_rsa
+    ForwardAgent yes
+    # Primary bastion node for US-based services
+
+Host web-prod-1
+    HostName web1.prod.internal
+    User ec2-user
+    ProxyJump bastion-us
+    Port 22
+    IdentityFile ~/.ssh/keys/prod_web.pem
+    ServerAliveInterval 60
+    Compression yes
+    LogLevel ERROR
+    # Production web server (US East)
+    # All traffic routed via bastion-us
+
+Host db-analytics
+    HostName db.analytics.internal
+    User analyst
+    ProxyJump bastion-us
+    Port 3306
+    IdentityFile ~/.ssh/keys/analytics_db
+    # Connects to internal analytics DB cluster
+    # Port 3306 used for MySQL over SSH
+
+Host git-lab
+    HostName gitlab.internal.code
+    User git
+    Port 22
+    IdentityFile ~/.ssh/keys/gitlab_ed25519
+    ForwardAgent no
+    # SSH access to GitLab server
+    # Do not forward credentials
+
+Host gateway-europe
+    HostName bastion.eu.internal
+    User gatekeeper
+    Port 2200
+    IdentityFile ~/.ssh/keys/eu_gate_rsa
+    ControlMaster auto
+    ControlPersist 10m
+    # EU Jump host for accessing European internal services
+
+Host app-eu-staging
+    HostName staging.app.eu
+    User deploy
+    ProxyJump gateway-europe
+    IdentityFile ~/.ssh/keys/staging_ed25519
+    LocalForward 8080 localhost:8080
+    LogLevel QUIET
+    ServerAliveInterval 45
+    TCPKeepAlive yes
+    # For app preview, port forwarding required for dev tunnels
+
+Host infra-monitor
+    HostName monitor.internal.lan
+    User infra
+    ProxyJump gateway-europe
+    Port 2222
+    IdentityFile ~/.ssh/keys/monitoring_rsa
+    # Internal Prometheus/Grafana SSH tunnel access
+
+Host build-agent
+    HostName agent.ci.internal
+    User buildbot
+    IdentityFile ~/.ssh/keys/ci_agent
+    Port 22
+    ForwardX11 yes
+    # Build node for CI pipelines (GitHub Actions self-hosted)
+
+
+Match Host *.internal
+    User devops
+    Port 2222
+    IdentityFile ~/.ssh/id_internal
+    # Override for all internal subdomains
+    # Custom port and user context
+
+Match Exec "hostname | grep -q 'vpn-'"
+    ForwardAgent yes
+    Compression yes
+    # Enable agent forwarding only when on VPN-hosted machines

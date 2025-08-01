@@ -1,0 +1,5 @@
+Host target-a
+    HostName 10.0.1.100
+    User dev
+    IdentityFile ~/.ssh/id_target_a
+    ProxyJump gateway-a

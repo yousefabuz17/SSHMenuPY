@@ -1,0 +1,5 @@
+Host gateway-b
+    HostName gw-b.example.com
+    User admin
+    Port 22
+    IdentityFile ~/.ssh/id_gw_b

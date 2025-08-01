@@ -1,0 +1,7 @@
+Host jump-*-bastion
+    User bastion
+    HostName %h.infra.local
+    Port 2222
+    IdentityFile ~/.ssh/jump_id
+    ProxyJump gateway.corp.local
+    PasswordAuthentication yes
